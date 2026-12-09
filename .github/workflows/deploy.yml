@@ -17,6 +17,7 @@ jobs:
       - name: Organize folders, assets, and dependencies
         run: |
           mkdir -p components services views assets assets/images
+          touch components/__init__.py services/__init__.py views/__init__.py
           cp *.svg assets/ 2>/dev/null || true
           cp *.svg assets/images/ 2>/dev/null || true
           for f in product_images.py; do
@@ -28,7 +29,7 @@ jobs:
           for f in customizer.py feedback.py screen.py states.py theme_controls.py; do
             [ -f "$f" ] && mv "$f" components/ || true
           done
-          pip install flet requests httpx
+          pip install "flet>=0.80.0" requests httpx
       - name: Build Flet Web
         run: flet build web --base-url /RetroSpec/ --yes
       - name: Upload Pages artifact
