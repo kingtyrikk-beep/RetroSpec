@@ -1,0 +1,31 @@
+[project]
+name = "shopify-storefront"
+version = "1.0.0"
+requires-python = ">=3.12"
+authors = [
+    { name = "KinGTyrik", email = "kingtyrikk@gmail.com" }
+]
+dependencies = [
+    "flet",
+    "httpx2"
+]
+description = "A polished, mobile-friendly storefront demo with product collections, product details, and a persistent shopping cart."
+
+[dependency-groups]
+dev = [
+    "flet-cli",
+    "flet-desktop",
+    "flet-web"
+]
+
+[tool.flet.metadata]
+title = "Shopify Storefront"
+
+[tool.flet]
+org = "dev.flet"
+company = "KinGTyrik"
+copyright = "Copyright (C) 2026 by KinGTyrik"
+product = "RUGTY"
+
+[tool.flet.app]
+path = "src"
