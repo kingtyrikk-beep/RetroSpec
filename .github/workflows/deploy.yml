@@ -14,8 +14,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install Flet and dependencies
-        run: pip install flet requests httpx
+      - name: Prepare assets and install dependencies
+        run: |
+          mkdir -p assets && cp *.svg assets/ || true
+          pip install flet requests httpx
       - name: Build Flet Web
         run: flet build web --yes
       - name: Upload Pages artifact
