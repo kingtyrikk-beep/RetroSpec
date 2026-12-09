@@ -15,9 +15,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install Flet and dependencies
-        run: |
-          pip install flet
-          request
+        run: pip install flet requests httpx
       - name: Build Flet Web
         run: flet build web
       - name: Upload Pages artifact
