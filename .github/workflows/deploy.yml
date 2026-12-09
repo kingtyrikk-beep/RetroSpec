@@ -16,10 +16,10 @@ jobs:
           python-version: '3.12'
       - name: Prepare assets and install dependencies
         run: |
-          mkdir -p assets && cp *.svg assets/ || true
+          mkdir -p assets assets/images && cp *.svg assets/ && cp *.svg assets/images/ || true
           pip install flet requests httpx
       - name: Build Flet Web
-        run: flet build web --yes
+        run: flet build web --base-url /RetroSpec/ --yes
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
