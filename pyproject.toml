@@ -5,6 +5,7 @@ description = "RetroSpec Storefront"
 requires-python = ">=3.11"
 dependencies = [
     "flet>=0.80.0",
+    "httpx2",
     "httpx",
     "requests",
 ]
