@@ -29,7 +29,7 @@ jobs:
           for f in customizer.py feedback.py screen.py states.py theme_controls.py; do
             [ -f "$f" ] && mv "$f" components/ || true
           done
-          pip install "flet>=0.80.0" requests httpx
+          pip install "flet>=0.80.0" httpx2 httpx requests
       - name: Build Flet Web
         run: flet build web --base-url /RetroSpec/ --yes
       - name: Upload Pages artifact
