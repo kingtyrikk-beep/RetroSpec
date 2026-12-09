@@ -17,11 +17,11 @@ jobs:
       - name: Install Flet and dependencies
         run: pip install flet requests httpx
       - name: Build Flet Web
-        run: flet build web --module-name src.main --yes
+        run: flet build web src --yes
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: build/web
+          path: src/build/web
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
