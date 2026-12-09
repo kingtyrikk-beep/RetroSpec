@@ -8,12 +8,12 @@ logging.basicConfig(format="%(levelname)s %(name)s: %(message)s")
 logging.getLogger("app").setLevel(LOG_LEVEL)
 
 
-def main(page: ft.Page):
+async def main(page: ft.Page):
     try:
         import theme
         from app import App
 
-        page.title = "Shopify Storefront"
+        page.title = "RetroSpec"
         page.fonts = theme.GOOGLE_FONTS
         page.theme = theme.build_theme()
         page.dark_theme = theme.build_dark_theme()
@@ -22,6 +22,7 @@ def main(page: ft.Page):
         page.render_views(App)
     except Exception:
         page.bgcolor = "#FFFFFF"
+        page.controls.clear()
         page.add(
             ft.SafeArea(
                 ft.Column(
@@ -33,6 +34,7 @@ def main(page: ft.Page):
                 )
             )
         )
+        page.update()
 
 
 ft.run(main)
