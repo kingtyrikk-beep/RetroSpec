@@ -17,7 +17,7 @@ jobs:
       - name: Install Flet and dependencies
         run: pip install flet requests httpx
       - name: Build Flet Web
-        run: flet build web
+        run: flet build web --yes
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
